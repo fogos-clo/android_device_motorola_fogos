@@ -4,4 +4,8 @@
 #
 
 PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/aospa_fogos.mk \
     $(LOCAL_DIR)/lineage_fogos.mk
+
+COMMON_LUNCH_CHOICES := \
+    aospa_fogos-userdebug
