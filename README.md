@@ -36,6 +36,27 @@ A unified LineageOS-based device tree for the Motorola **moto g34 5G** and
 
 ---
 
+## CLO / AOSPA build notes
+
+1. **Setup repositories:** run `./setup.sh` from the ROM root (or add to local manifests) to clone the `fogos-clo` device, vendor, kernel, `hardware/motorola`, and `hardware/samsung_slsi/nfc` trees. The UFS separate-LUN `bootctrl` fix and AOSP Bluetooth Audio AIDL HAL registration are self-contained in `device/motorola/sm6375-common`.
+2. **QTI legacy (`-888` / `legacy`) HALs:** add a local manifest (e.g. `.repo/local_manifests/fogos.xml`) pointing these four paths to the target CLO ROM's SM8350/SM6375-compatible branches (AOSPA `calcite` example below):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project path="hardware/qcom/display" name="AOSPA/android_hardware_qcom_display" remote="aospa" revision="calcite-888" />
+  <project path="hardware/qcom/media" name="AOSPA/android_hardware_qcom_media" remote="aospa" revision="calcite-888" />
+  <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="AOSPA/android_hardware_qcom_audio" remote="aospa" revision="calcite-888" />
+  <remove-project name="AOSPA/android_hardware_qcom_thermal" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="AOSPA/android_hardware_qcom_thermal" remote="aospa" revision="calcite-legacy" />
+</manifest>
+```
+
+3. **Build-script fixes (if hit during Kati parsing):** `fogos-clo/android_device_qcom_common` (`7441cbe4`), `fogos-clo/android_kernel_build` (`0e0609e`), and for AOSPA specifically `fogos-clo/android_vendor_aospa` (`763d7f0`).
+
+
+---
+
 ## A note on commit authorship
 
 This tree consolidates work from across the custom ROM community, and
