@@ -20,14 +20,9 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'hardware/google/interfaces',
-    'hardware/google/pixel',
-    'hardware/google/pixel/pixelstats',
-    'hardware/google/pixel/power-libperfmgr',
-    'hardware/lineage/interfaces/power-libperfmgr',
+    'device/motorola/fogos',
     'hardware/motorola',
     'vendor/motorola/sm6375-common',
-    'vendor/qcom/opensource/display',
 ]
 
 lib_fixups: lib_fixups_user_type = {

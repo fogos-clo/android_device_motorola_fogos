@@ -21,11 +21,13 @@ ODM_MANIFEST_N_FILES := $(DEVICE_PATH)/sku/manifest_n.xml
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.hab.product=fogos
-TARGET_KERNEL_CONFIG += vendor/ext_config/moto-holi-fogos.config
+KERNEL_FRAGMENT_CONFIG += arch/arm64/configs/vendor/ext_config/moto-holi-fogos.config
 
 # Kernel Modules
+BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(KERNEL_MODULES_OUT)/,$(strip $(shell cat $(DEVICE_PATH)/modules.load)))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_MODULES_OUT)/,$(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery)))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 
@@ -41,6 +43,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 # Recovery
 TARGET_RECOVERY_DENSITY := hdpi
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 90
+
+# Tap to wake
+TARGET_TAP_TO_WAKE_NODE := "/sys/class/touchscreen/primary/gesture"
 
 # Security
 BOOT_SECURITY_PATCH := 2026-09-01
