@@ -122,7 +122,3 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/fogos/fogos-vendor.mk)
-$(call inherit-product, packages/apps/ViPER4AndroidFX/config.mk)
-
-# include Bypass Charging
-include packages/apps/FogosParts/parts.mk

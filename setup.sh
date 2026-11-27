@@ -23,7 +23,4 @@ clone_if_missing "https://github.com/fogos-clo/android_kernel_motorola_sm6375.gi
 
 # Additional repos (unchanged)
 clone_if_missing "https://github.com/fogos-clo/android_hardware_motorola" "calcite" "hardware/motorola"
-clone_if_missing "https://github.com/tiraq-official/hardware_dolby_motorola.git" "main" "hardware/dolby"
 clone_if_missing "https://github.com/fogos-clo/android_hardware_samsung_slsi_nfc.git" "" "hardware/samsung_slsi/nfc"
-clone_if_missing "https://github.com/tiraq-official/packages_apps_ViPER4AndroidFX.git" "v4a" "packages/apps/ViPER4AndroidFX"
-clone_if_missing "https://github.com/tiraq-official/android_packages_apps_FogosParts.git" "main" "packages/apps/FogosParts"
