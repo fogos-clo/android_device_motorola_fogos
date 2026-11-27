@@ -21,7 +21,7 @@ ODM_MANIFEST_N_FILES := $(DEVICE_PATH)/sku/manifest_n.xml
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.hab.product=fogos
-KERNEL_FRAGMENT_CONFIG += arch/arm64/configs/vendor/ext_config/moto-holi-fogos.config
+KERNEL_FRAGMENT_CONFIG += vendor/ext_config/moto-holi-fogos.config
 
 # Kernel Modules
 BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(KERNEL_MODULES_OUT)/,$(strip $(shell cat $(DEVICE_PATH)/modules.load)))
