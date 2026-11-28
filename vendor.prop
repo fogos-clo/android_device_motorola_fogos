@@ -27,3 +27,6 @@ vendor.false_touch_quality=38
 
 # Radio
 ro.vendor.radio.imei.sv=20
+
+# USB
+ro.usb.uvc.enabled=false
